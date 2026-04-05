@@ -1,0 +1,13 @@
+baseURL = 'http://localhost:1313/'
+languageCode = 'en-us'
+title = 'Architecture Decision Records'
+theme = 'PaperMod'
+
+[pagination]
+  pagerSize = 10
+
+[params]
+  title = "ADR Publishing"
+  description = "Architecture Decision Records"
+  ShowReadingTime = true
+  ShowShareButtons = true

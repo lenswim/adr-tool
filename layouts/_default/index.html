@@ -1,0 +1,36 @@
+{{ define "main" }}
+<div class="page-header">
+  <h1>Architecture Decision Records</h1>
+  <p>Version-controlled architectural decisions with timeline and relationships</p>
+</div>
+
+<div class="adr-list">
+  {{ range (where .Site.Pages "Section" "adr").ByDate.Reverse }}
+  <div class="adr-item">
+    <div class="adr-item-header">
+      <h2><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
+      <span class="adr-date">{{ .Date.Format "Jan 02, 2006" }}</span>
+      <span class="adr-status status-{{ .Params.status | lower }}">{{ .Params.status }}</span>
+    </div>
+    <p class="adr-context">{{ .Params.context }}</p>
+    {{ if .Params.author }}<span class="adr-author">by {{ .Params.author }}</span>{{ end }}
+  </div>
+  {{ end }}
+</div>
+
+<style>
+  .page-header { margin-bottom: 2rem; }
+  .page-header h1 { margin-bottom: 0.5rem; }
+  .adr-list { margin-top: 2rem; }
+  .adr-item { border: 1px solid #e0e0e0; border-radius: 0.5rem; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .adr-item-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+  .adr-item h2 { margin: 0; font-size: 1.3rem; }
+  .adr-date { font-size: 0.9rem; color: #666; }
+  .adr-status { padding: 0.25rem 0.75rem; border-radius: 0.25rem; font-size: 0.85rem; font-weight: bold; }
+  .status-accepted { background: #d4edda; color: #155724; }
+  .status-pending { background: #fff3cd; color: #856404; }
+  .status-deprecated { background: #f8d7da; color: #721c24; }
+  .adr-context { margin: 0.5rem 0; color: #555; }
+  .adr-author { font-size: 0.85rem; color: #999; }
+</style>
+{{ end }}

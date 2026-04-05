@@ -1,0 +1,26 @@
+# Hugo
+public/
+resources/
+
+# Build outputs
+.hugo_build.lock
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node
+node_modules/
+package-lock.json
+.npm/
+
+# Environment
+.env
+.env.local

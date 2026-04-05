@@ -1,0 +1,71 @@
+{{ define "main" }}
+<article class="adr-single">
+  <header class="adr-header">
+    <h1>{{ .Title }}</h1>
+    <div class="adr-meta">
+      <span class="meta-item">{{ .Date.Format "January 2, 2006" }}</span>
+      <span class="meta-item status status-{{ .Params.status | lower }}">{{ .Params.status }}</span>
+      {{ if .Params.author }}<span class="meta-item">by {{ .Params.author }}</span>{{ end }}
+    </div>
+  </header>
+
+  <div class="adr-body">
+    {{ if .Params.context }}
+    <section class="adr-section">
+      <h3>Context</h3>
+      <p>{{ .Params.context }}</p>
+    </section>
+    {{ end }}
+
+    {{ if .Params.decision }}
+    <section class="adr-section">
+      <h3>Decision</h3>
+      <p>{{ .Params.decision }}</p>
+    </section>
+    {{ end }}
+
+    {{ if .Params.consequences }}
+    <section class="adr-section">
+      <h3>Consequences</h3>
+      <p>{{ .Params.consequences }}</p>
+    </section>
+    {{ end }}
+
+    <section class="adr-content">
+      {{ .Content }}
+    </section>
+
+    {{ if .Params.relatedTo }}
+    <section class="adr-section">
+      <h3>Related ADRs</h3>
+      <ul>
+        {{ range .Params.relatedTo }}
+          {{ range (where $.Site.Pages "Params.index" .) }}
+          <li><a href="{{ .Permalink }}">{{ .Title }}</a></li>
+          {{ end }}
+        {{ end }}
+      </ul>
+    </section>
+    {{ end }}
+  </div>
+
+  <footer class="adr-footer">
+    <a href="{{ .Site.BaseURL }}">&larr; Back to all ADRs</a>
+  </footer>
+</article>
+
+<style>
+  .adr-single { max-width: 800px; margin: 0 auto; }
+  .adr-header { border-bottom: 2px solid #e0e0e0; padding-bottom: 1.5rem; margin-bottom: 2rem; }
+  .adr-header h1 { margin: 0 0 0.75rem 0; }
+  .adr-meta { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.95rem; color: #666; }
+  .meta-item { padding: 0.25rem 0.5rem; }
+  .status { padding: 0.25rem 0.75rem; border-radius: 0.25rem; font-weight: bold; }
+  .status-accepted { background: #d4edda; color: #155724; }
+  .status-pending { background: #fff3cd; color: #856404; }
+  .status-deprecated { background: #f8d7da; color: #721c24; }
+  .adr-section { margin: 2rem 0; }
+  .adr-section h3 { margin-top: 0; color: #333; border-bottom: 1px solid #f0f0f0; padding-bottom: 0.5rem; }
+  .adr-footer { text-align: center; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #e0e0e0; }
+</style>
+{{ end }}

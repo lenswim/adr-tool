@@ -1,0 +1,38 @@
+{{ define "main" }}
+<div class="section-header">
+  <h1>{{ .Title }}</h1>
+</div>
+
+<div class="adr-timeline">
+  {{ range .Pages.ByDate.Reverse }}
+  <div class="adr-entry">
+    <div class="adr-card">
+      <h2><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
+      <div class="adr-meta">
+        <span class="adr-date">{{ .Date.Format "Jan 02, 2006" }}</span>
+        {{ if .Params.status }}<span class="adr-status status-{{ .Params.status | lower }}">{{ .Params.status }}</span>{{ end }}
+      </div>
+      {{ if .Params.context }}<p class="adr-summary">{{ .Params.context }}</p>{{ end }}
+      {{ if .Params.author }}<span class="adr-author">by {{ .Params.author }}</span>{{ end }}
+    </div>
+  </div>
+  {{ end }}
+</div>
+
+<style>
+  .section-header { margin-bottom: 2rem; }
+  .adr-timeline { margin-top: 2rem; }
+  .adr-entry { margin-bottom: 2rem; }
+  .adr-card { border: 1px solid #e0e0e0; border-radius: 0.5rem; padding: 1.5rem; background: #f9f9f9; }
+  .adr-card h2 { margin-top: 0; margin-bottom: 0.5rem; font-size: 1.3rem; }
+  .adr-card h2 a { text-decoration: none; }
+  .adr-meta { display: flex; gap: 1rem; font-size: 0.9rem; margin-bottom: 0.5rem; }
+  .adr-date { color: #666; }
+  .adr-status { padding: 0.25rem 0.75rem; border-radius: 0.25rem; font-size: 0.85rem; font-weight: bold; }
+  .status-accepted { background: #d4edda; color: #155724; }
+  .status-pending { background: #fff3cd; color: #856404; }
+  .status-deprecated { background: #f8d7da; color: #721c24; }
+  .adr-summary { margin: 0.5rem 0; color: #555; }
+  .adr-author { font-size: 0.85rem; color: #999; }
+</style>
+{{ end }}
